@@ -20,7 +20,13 @@ class Environment:
         self.parent = parent
 
     def declare(
-        self, name: str, value: Value, mutable: bool, line: int, *, kind: BindingKind
+        self,
+        name: str,
+        value: Value,
+        mutable: bool,
+        line: int,
+        *,
+        kind: BindingKind = "variable",
     ) -> None:
         if name in self.bindings:
             raise SlopRuntimeError(line, f"'{name}' is already declared in this scope")

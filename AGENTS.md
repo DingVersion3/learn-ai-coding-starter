@@ -22,6 +22,9 @@ uv run ruff check
 uv run ty check
 ```
 
+After any code change, run `uv run ruff format` to apply formatting before
+running the checks above.
+
 Run all comparison tests with
 `uv run pytest tests/test_comparisons.py -q`, or one test with
 `uv run pytest tests/test_parser.py::test_name -q`.
