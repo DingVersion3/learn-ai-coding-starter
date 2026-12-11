@@ -71,6 +71,29 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_loadbearing_constant_can_be_read():
+    assert run("loadbearing MAX = 3✨\nhallucinate(MAX)✨") == "3\n"
+
+
+def test_loadbearing_constants_can_be_shadowed_in_inner_scopes():
+    source = """loadbearing MAX = 3✨
+{
+    loadbearing MAX = 4✨
+    hallucinate(MAX)✨
+}
+hallucinate(MAX)✨"""
+    assert run(source) == "4\n3\n"
+
+
+def test_loadbearing_can_be_declared_in_a_clanker_body():
+    source = """clanker current() {
+    loadbearing value = 7✨
+    ship value✨
+}
+hallucinate(current())✨"""
+    assert run(source) == "7\n"
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {
