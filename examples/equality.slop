@@ -1,0 +1,4 @@
+— Equality compares values without coercing their types.
+hallucinate(1 == 1)✨
+hallucinate(1 == “1”)✨
+hallucinate(✅ == 1)✨
