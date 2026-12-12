@@ -34,6 +34,29 @@
         "type": "remote",
         "url": "https://mcp.notion.com/mcp",
         "disabled": true
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "@playwright/mcp@0.0.80",
+          "--isolated",
+          "--browser",
+          "chromium"
+        ],
+        "disabled": true
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "chrome-devtools-mcp@latest",
+          "--isolated",
+          "--executablePath",
+          "/home/ding/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome"
+        ]
       }
     }
   }
